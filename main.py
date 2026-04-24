@@ -31,7 +31,7 @@ def recognize_with_model(audio_file, model_path, language):
     # 检查音频格式是否正确
     if wf.getnchannels() != 1 or wf.getsampwidth() != 2 or wf.getframerate() != 16000:
         print(f"错误：音频文件 {audio_file} 必须为 16kHz, 单声道, 16-bit PCM 格式")
-        print(wf.getnchannels(), wf.getsampwidth(), wf.getframerate())
+        print(f"目前文件采样率：{wf.getframerate()}，声道数：{wf.getnchannels()}, 格式：{wf.getsampwidth()}")
         return ""
 
     rec = KaldiRecognizer(model, wf.getframerate())
